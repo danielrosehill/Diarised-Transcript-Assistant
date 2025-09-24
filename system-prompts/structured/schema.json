@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/diarised-transcript.schema.json",
+  "title": "Diarised Transcript",
+  "description": "Machine-parseable structured output for a diarised conversation transcript with metadata and summary.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "context_note",
+    "particulars",
+    "summary",
+    "transcript"
+  ],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "context_note": { "type": ["string", "null"] },
+    "particulars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participants",
+        "date",
+        "local_time",
+        "utc_time",
+        "medium",
+        "recording_method",
+        "microphone",
+        "location"
+      ],
+      "properties": {
+        "participants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "gender", "role"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "gender": { "type": ["string", "null"] },
+              "role": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "date": { "type": ["string", "null"] },
+        "local_time": { "type": ["string", "null"] },
+        "utc_time": { "type": ["string", "null"] },
+        "medium": { "type": ["string", "null"] },
+        "recording_method": { "type": ["string", "null"] },
+        "microphone": { "type": ["string", "null"] },
+        "location": { "type": ["string", "null"] }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20,
+      "description": "3–6 sentence neutral summary of the conversation. Avoid speculation; base on the transcript only."
+    },
+    "transcript": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["speaker", "emotion", "text"],
+        "properties": {
+          "speaker": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Must match a participant name in particulars.participants[].name."
+          },
+          "emotion": { "type": ["string", "null"] },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Use \\n\\n to indicate paragraph breaks inside long turns; remove filler words and obvious false starts."
+          }
+        }
+      }
+    }
+  }
+}
+
